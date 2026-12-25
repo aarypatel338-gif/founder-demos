@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareWell clinic demo</title>
+<meta name="claude:search" content="Demo website and front-desk app for a fictional family clinic. Patients see services, timings and fees and book a slot; the front desk sees every appointment on a board from booked to done with WhatsApp reminders. Fresh animated blue and mint design with a floating phone showing live appointment alerts. Like a modern clinic booking page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--a:#2563eb;--b:#22c3a6;--c:#7cf5d4;--hero:#0b1f44;--bg:light-dark(#ffffff,#121019);--ink:light-dark(#16131d,#f3f0f7);--soft:light-dark(#6b6478,#b9b2c6);--card:light-dark(#f1f6ff,#1c1a24);--line:light-dark(#dbe6fb,#33303f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;letter-spacing:-.02em}h2{font-size:clamp(30px,4.4vw,48px)}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+button,input,select,textarea{font:inherit;font-size:16px}
+button,.btn{min-height:48px;border:0;border-radius:999px;padding:0 24px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn{background:var(--c);color:#111}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--c)}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.note{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--hero) 82%,transparent);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font-weight:800;font-size:21px;margin-right:auto;letter-spacing:-.03em}.logo b{color:var(--c)}
+nav a{color:#fff;text-decoration:none;opacity:.85;font-size:15px}nav a:hover{opacity:1}
+.tabs{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}
+.tabs button{min-height:40px;background:transparent;color:#fff;padding:0 16px}.tabs button[aria-pressed=true]{background:var(--c);color:#111}
+.demo{background:var(--c);color:#111;font-size:13px;text-align:center;padding:6px 16px;font-weight:600}
+</style>
+<div class="demo">Demo build · CareWell Clinic is a made-up clinic showing a website + CRM package</div>
+<nav><div class="wrap"><span class="logo">Care<b>Well</b></span><a class="site" href="#courses">Services</a><a class="site" href="#fees">Timings</a><a class="site" href="#enquire">Book</a>
+<span class="tabs"><button id="tSite" aria-pressed="true">Website</button><button id="tCrm" aria-pressed="false">Owner app</button></span></div></nav>
+
+<main id="site">
+<style>
+.hero{position:relative;background:var(--hero);color:#fff;overflow:hidden;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:46vw;height:46vw;background:var(--a);top:-18vw;left:-10vw}.b2{width:38vw;height:38vw;background:var(--b);bottom:-16vw;right:-8vw;animation-delay:-6s}
+@keyframes drift{to{transform:translate(6vw,4vw) scale(1.15)}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,72px)}.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--c),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:19px;max-width:30em;opacity:.9}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}
+.stats{display:flex;gap:34px;flex-wrap:wrap}.stats b{display:block;font-size:34px;color:var(--c)}.stats span{font-size:14px;opacity:.85}
+.phone{position:relative;margin:auto;width:min(340px,100%);aspect-ratio:9/16;border-radius:38px;background:#0d0b12;border:8px solid #1f1c27;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);padding:18px 14px;display:flex;flex-direction:column;gap:10px;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-1deg)}}
+.phone .top{color:#fff;font-weight:800;font-size:15px;display:flex;justify-content:space-between}.phone .top span{color:var(--c)}
+.toast{background:#fff;color:#16131d;border-radius:16px;padding:12px 14px;font-size:14px;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);animation:pop .5s both}
+.toast b{display:block}.toast small{color:#6b6478}
+.toast i{float:right;font-style:normal;font-size:12px;background:var(--c);color:#111;border-radius:99px;padding:2px 8px;font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.pill{position:absolute;background:var(--c);color:#111;font-weight:800;border-radius:999px;padding:10px 16px;font-size:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite}
+.p1{left:-14px;top:22%;animation-delay:-2s}.p2{right:-10px;bottom:16%;background:#fff}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}.phone{width:min(300px,86%)}}
+</style>
+<section class="band hero"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap hgrid">
+<div><h1>See the doctor.<br><em>Skip the queue.</em></h1><p class="sub">General physician, child specialist and same-day tests. Book a 15-minute slot, get a WhatsApp reminder.</p>
+<div class="cta"><a class="btn" href="#enquire">Book appointment →</a><a class="btn ghost" href="#courses">See services</a></div>
+<div class="stats"><span><b data-count="3" data-suf="">0</b>doctors</span><span><b data-count="15" data-suf=" min">0 min</b>slots</span><span><b data-count="6" data-suf="">0</b>days a week</span></div><p class="note" style="color:rgba(255,255,255,.7)">Sample details for the demo.</p></div>
+<div style="position:relative"><div class="phone" aria-label="Owner app preview with live booking alerts"><div class="top">CareWell desk <span id="live">● live</span></div><div id="feed"></div></div>
+<div class="pill p1">Slot 10:15 AM</div><div class="pill p2">Report ready</div></div>
+</div></section>
+
+<style>
+.marq{background:var(--c);color:#111;overflow:hidden;white-space:nowrap;font-weight:800;font-size:clamp(18px,2.4vw,26px);padding:14px 0}
+.marq div{display:inline-block;animation:slide 26s linear infinite}.marq span{margin:0 28px}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;margin-top:24px}
+.card{position:relative;background:var(--card);border-radius:24px;padding:26px;border:1px solid var(--line);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 24px 50px -24px var(--a)}
+.card::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:var(--a);opacity:.12;right:-50px;top:-50px;transition:transform .4s}
+.card:hover::after{transform:scale(1.6)}
+.card h3{font-size:23px}.tag{display:inline-block;background:var(--a);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.card .pr{font-size:22px;font-weight:800;color:var(--a)}
+</style>
+<section class="band" id="courses"><div class="wrap">
+<h2>Services</h2><p>Walk in, or book to skip the wait.</p><div class="grid" id="courseGrid"></div>
+</div></section>
+
+<style>
+.how{background:var(--hero);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.step{border-top:3px solid var(--c);padding-top:14px}.step b{font-size:42px;color:var(--c);display:block;line-height:1}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;margin-top:26px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid rgba(255,255,255,.18)}th{font-size:14px;opacity:.75;font-weight:600}
+td.p{font-weight:800;font-size:18px;color:var(--c)}
+</style>
+<section class="band how" id="fees"><div class="wrap">
+<h2>Three steps, zero waiting room</h2>
+<div class="steps"><div class="step"><b>1</b><h3>Book a slot</h3><p>Pick a service and time online.</p></div><div class="step"><b>2</b><h3>Get a reminder</h3><p>WhatsApp ping before your turn.</p></div><div class="step"><b>3</b><h3>Walk straight in</h3><p>Your slot, your doctor, no queue.</p></div></div>
+<table class="stack"><thead><tr><th>Service</th><th>Days</th><th>Time</th><th>Fee</th></tr></thead><tbody id="feeRows"></tbody></table>
+<p class="note" style="color:rgba(255,255,255,.7)">Sample timings and fees for the demo. Not medical advice; in an emergency call 112.</p>
+</div></section>
+
+<style>
+.enq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select,textarea{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);color:var(--ink);min-height:48px}
+input:focus,select:focus,textarea:focus{border-color:var(--a)}
+.ok{background:var(--c);color:#111;border-radius:14px;padding:14px;display:none;font-weight:600;animation:pop .4s}
+.info p{font-size:17px}.info b{color:var(--a)}
+@media(max-width:760px){.enq{grid-template-columns:1fr}}
+</style>
+<section class="band" id="enquire"><div class="wrap enq">
+<div class="info"><h2>Book your slot</h2><p>The front desk confirms on WhatsApp.</p><p><b>Visit</b> 1st floor, Sample Complex, Station Road<br><b>Call</b> +91 555 010 4040<br><b>Open</b> Mon–Sat, 9 AM–1 PM and 5–9 PM<br><b>Emergency</b> call 112</p></div>
+<form id="f"><label>Patient name<input id="fName" required></label>
+<label>Phone<input id="fPhone" inputmode="tel" required></label>
+<label>Service<select id="fCourse"></select></label>
+<label>Preferred day and time<textarea id="fMsg" rows="3" placeholder="e.g. Tomorrow morning"></textarea></label>
+<button class="btn" type="submit">Request appointment →</button>
+<div class="ok" id="ok">Sent! Now open the Owner app tab to see it land.</div>
+</form></div></section>
+
+<style>footer{background:var(--hero);color:rgba(255,255,255,.75);font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}</style>
+<footer class="band"><div class="wrap"><span><b style="color:#fff">CareWell Clinic</b> · demo website</span><span>Starter kit: website + booking form + owner app.</span></div></footer>
+</main>
+
+<main id="crm" hidden>
+<style>
+.crmtop{background:var(--hero);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.kpi{background:rgba(255,255,255,.1);border-radius:20px;padding:16px}.kpi b{display:block;font-size:34px}
+.kpi.due b{color:var(--c)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.bar input{flex:1 1 220px;background:rgba(255,255,255,.95);color:#16131d;border:0}
+.bar .ghost{color:#fff}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.col{background:var(--card);border-radius:20px;padding:12px;border-top:6px solid var(--k)}
+.col h3{font-size:16px;display:flex;justify-content:space-between}
+.lead{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px;animation:pop .35s both}
+.lead b{display:block}.lead small{color:var(--soft);display:block}
+.lead .due{color:var(--a);font-weight:700}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.acts button,.acts a{min-height:36px;padding:0 12px;font-size:13px}
+a.wa{background:#1fa855;color:#fff;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;font-weight:700}
+button.mv{background:var(--a);color:#fff}button.ed{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.board{grid-template-columns:1fr}}
+dialog{border:0;border-radius:24px;padding:24px;width:min(460px,92vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5);backdrop-filter:blur(4px)}
+</style>
+<section class="band crmtop"><div class="wrap">
+<h2>Today's appointments</h2>
+<div class="kpis"><div class="kpi"><b id="kAll">0</b>appointments</div><div class="kpi due"><b id="kDue">0</b>due today or overdue</div><div class="kpi"><b id="kDemo">0</b>with the doctor</div><div class="kpi"><b id="kWon">0%</b>completed</div></div>
+<div class="bar"><input id="q" placeholder="Search name, phone or service" aria-label="Search"><button class="btn" id="add">+ Add appointment</button><button class="btn ghost" id="undo" disabled>Undo</button><button class="btn ghost" id="reset">Reset demo</button></div>
+<p class="note" style="color:rgba(255,255,255,.7)">Sample appointments with made-up names. Saved only in this browser.</p>
+</div></section>
+<section class="band"><div class="wrap board" id="board"></div></section>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="df" style="display:grid;gap:12px;background:none;border:0;padding:0">
+<h3 id="dTitle">Edit</h3>
+<label>Patient name<input id="dName" required></label>
+<label>Phone<input id="dPhone" inputmode="tel"></label>
+<label>Service<select id="dCourse"></select></label>
+<label>Stage<select id="dStage"></select></label>
+<label>Appointment date<input id="dDue" type="date"></label>
+<label>Notes<textarea id="dNote" rows="3"></textarea></label>
+<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="ghost" id="dDel">Delete</button><button value="cancel" class="ghost" formnovalidate>Cancel</button><button class="btn" value="save">Save</button></div>
+</form></dialog>
+
+<script>
+{
+const courses=[{"n": "General physician", "t": "Walk-in or booked", "d": "Fever, cold, BP and sugar checks, repeat prescriptions.", "f": 400, "days": "Mon–Sat", "time": "9 AM–1 PM"}, {"n": "Child specialist", "t": "By appointment", "d": "Check-ups, growth tracking and vaccination schedules.", "f": 600, "days": "Mon, Wed, Fri", "time": "5–9 PM"}, {"n": "Basic tests", "t": "Same-day", "d": "Sugar, CBC and thyroid with reports on WhatsApp.", "f": 300, "days": "Mon–Sat", "time": "8–11 AM"}];
+const stages=[["Booked", "#7cf5d4"], ["Checked in", "#f5a524"], ["With doctor", "#2563eb"], ["Done", "#1fa855"]];
+const chips=["General physician", "Child specialist", "Same-day tests", "WhatsApp reminders", "No long queues", "Reports on phone"];
+const toasts=[["Booked · R. Sharma", "10:15 AM · Physician", "now"], ["Checked in · S. Iyer", "Test slot 8:30", "2m"], ["Reminder sent · K. Patel", "Evening slot", "4m"], ["Report ready · A. Desai", "On WhatsApp", "7m"]];
+const KEY='carewell2-appointments',UNIT='appointment',PRE='',POST='';
+const seed=()=>{const t=new Date(),f=k=>{const x=new Date();x.setDate(x.getDate()+k);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};return [["R. Sharma", "+91 555 010 1001", 0, 0, 0, "10:15 AM slot"], ["Baby of P. Nair", "+91 555 010 1002", 1, 0, 1, "6 PM, routine check-up"], ["S. Iyer", "+91 555 010 1003", 2, 1, 0, "8:30 AM test slot"], ["M. Khan", "+91 555 010 1004", 0, 2, 0, "In cabin 1"], ["A. Desai", "+91 555 010 1005", 0, 3, null, "Review in 2 weeks"], ["K. Patel", "+91 555 010 1006", 1, 0, 2, "Evening slot"]].map((r,i)=>({id:i+1,n:r[0],p:r[1],c:r[2],s:r[3],due:r[4]===null?'':f(r[4]),note:r[5]}))};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const plus=k=>{const d=new Date();d.setDate(d.getDate()+k);return ds(d)};
+const today=ds(new Date());
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+let leads,hist=[];
+try{leads=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Array.isArray(leads))leads=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(leads))}catch(e){}};
+const snap=()=>{hist.push(JSON.stringify(leads));if(hist.length>30)hist.shift();$('undo').disabled=false};
+
+$('courseGrid').innerHTML=courses.map(c=>`<div class="card"><span class="tag">${c.t}</span><h3 style="margin-top:12px">${c.n}</h3><p>${c.d}</p><span class="pr">${PRE}${inr(c.f)}${POST}</span></div>`).join('');
+$('feeRows').innerHTML=courses.map(c=>`<tr><td>${c.n}</td><td>${c.days}</td><td>${c.time}</td><td class="p">${PRE}${inr(c.f)}${POST}</td></tr>`).join('');
+const m=chips.map(c=>`<span>${c}</span><span>✦</span>`).join('');$('marq').innerHTML=m+m;
+const opts=courses.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('');
+$('fCourse').innerHTML=opts;$('dCourse').innerHTML=opts;
+$('dStage').innerHTML=stages.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+
+let ti=0;
+function feed(){const f=$('feed');const t=toasts[ti++%toasts.length];const el=document.createElement('div');el.className='toast';el.innerHTML=`<i>${t[2]}</i><b>${t[0]}</b><small>${t[1]}</small>`;f.prepend(el);while(f.children.length>4)f.lastChild.remove()}
+for(let i=0;i<3;i++)feed();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(feed,2600);
+
+document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,suf=el.dataset.suf||'';let n=0;const st=Math.max(1,Math.ceil(end/30));const t=setInterval(()=>{n=Math.min(end,n+st);el.textContent=n+suf;if(n>=end)clearInterval(t)},30)});
+
+function render(){
+ const q=$('q').value.trim().toLowerCase();
+ const list=leads.filter(l=>!q||(l.n+' '+l.p+' '+courses[l.c].n).toLowerCase().includes(q));
+ $('board').innerHTML=stages.map((s,si)=>{
+  const items=list.filter(l=>l.s===si).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
+  return `<div class="col" style="--k:${s[1]}"><h3><span>${s[0]}</span><span>${items.length}</span></h3>${items.map(l=>{
+   const late=l.due&&l.due<=today&&si<3;const tel=l.p.replace(/\D/g,'');
+   return `<div class="lead"><b>${esc(l.n)}</b><small>${esc(courses[l.c].n)}</small><small>${esc(l.p)}</small>${l.due?`<small class="${late?'due':''}">${late?'Due: ':'Date: '}${esc(l.due===today?'today':l.due)}</small>`:''}${l.note?`<small>${esc(l.note)}</small>`:''}<div class="acts"><a class="wa" href="https://wa.me/${tel}" target="_blank" rel="noopener">WhatsApp</a>${si<3?`<button class="mv" data-mv="${l.id}">→ ${stages[si+1][0]}</button>`:''}<button class="ed" data-ed="${l.id}">Edit</button></div></div>`}).join('')}</div>`}).join('');
+ $('kAll').textContent=leads.length;$('kDue').textContent=leads.filter(l=>l.due&&l.due<=today&&l.s<3).length;
+ $('kDemo').textContent=leads.filter(l=>l.s===2).length;
+ $('kWon').textContent=leads.length?Math.round(100*leads.filter(l=>l.s===3).length/leads.length)+'%':'0%';
+}
+let editing=null;
+function open(l){editing=l;$('dTitle').textContent=(l?'Edit ':'Add ')+UNIT;$('dName').value=l?.n||'';$('dPhone').value=l?.p||'';$('dCourse').value=l?.c??0;$('dStage').value=l?.s??0;$('dDue').value=l?.due??today;$('dNote').value=l?.note||'';$('dDel').hidden=!l;$('dlg').showModal()}
+$('board').addEventListener('click',e=>{const mv=e.target.dataset.mv,ed=e.target.dataset.ed;
+ if(mv){snap();const l=leads.find(x=>x.id==mv);l.s++;if(l.s===3)l.due='';save();render()}
+ if(ed)open(leads.find(x=>x.id==ed))});
+$('add').onclick=()=>open(null);
+$('df').addEventListener('submit',e=>{if(e.submitter?.value!=='save')return;if(!$('dName').value.trim()){e.preventDefault();return}
+ snap();const v={n:$('dName').value.trim(),p:$('dPhone').value.trim(),c:+$('dCourse').value,s:+$('dStage').value,due:$('dDue').value,note:$('dNote').value.trim()};
+ if(editing)Object.assign(editing,v);else leads.push({id:Date.now(),...v});save();render()});
+$('dDel').onclick=()=>{if(!editing)return;snap();leads=leads.filter(l=>l!==editing);save();render();$('dlg').close()};
+$('undo').onclick=()=>{if(!hist.length)return;leads=JSON.parse(hist.pop());$('undo').disabled=!hist.length;save();render()};
+$('reset').onclick=()=>{snap();leads=seed();save();render()};
+$('q').addEventListener('input',render);
+$('f').addEventListener('submit',e=>{e.preventDefault();snap();
+ leads.push({id:Date.now(),n:$('fName').value.trim(),p:$('fPhone').value.trim(),c:+$('fCourse').value,s:0,due:today,note:$('fMsg').value.trim()||'From website'});
+ save();render();$('ok').style.display='block';$('f').reset()});
+function show(v){const crm=v==='crm';$('site').hidden=crm;$('crm').hidden=!crm;$('tSite').setAttribute('aria-pressed',!crm);$('tCrm').setAttribute('aria-pressed',crm);document.querySelectorAll('nav a.site').forEach(a=>a.hidden=crm);if(crm){render();scrollTo(0,0)}}
+$('tSite').onclick=()=>{history.replaceState(null,'',' ');show('site')};
+$('tCrm').onclick=()=>{location.hash='app';show('crm')};
+addEventListener('hashchange',()=>show(location.hash==='#app'?'crm':'site'));
+show(location.hash==='#app'?'crm':'site');render();
+}
+</script>
+</body>
+</html>
